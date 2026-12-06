@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Server (Node)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/server",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--watch"
+      ],
+      "program": "${workspaceFolder}/server/src/index.js",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "restart": true,
+      "env": {
+        "PORT": "3001",
+        "CLIENT_ORIGIN": "http://localhost:5173"
+      }
+    },
+    {
+      "name": "Debug Client (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/client",
+      "sourceMaps": true,
+      "preLaunchTask": "Start Client Dev Server",
+      "postDebugTask": "Stop Client Dev Server"
+    },
+    {
+      "name": "Attach to Server (port 9229)",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "restart": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug Full Stack",
+      "configurations": [
+        "Debug Server (Node)",
+        "Debug Client (Chrome)"
+      ],
+      "stopAll": true
+    }
+  ]
+}
